@@ -43,16 +43,14 @@ jobs:
           cp "$(which ffmpeg)" bin/ffmpeg
           chmod +x bin/ffmpeg
 
-      - name: Download FFmpeg (Windows)
+      - name: Install FFmpeg (Windows)
         if: runner.os == 'Windows'
         shell: pwsh
         run: |
           New-Item -ItemType Directory -Force -Path bin | Out-Null
-          curl.exe -L "https://github.com" -o "ffmpeg.zip"
-          Expand-Archive -Path "ffmpeg.zip" -DestinationPath "ffmpeg_temp" -Force
-          $ffmpegExe = Get-ChildItem -Path "ffmpeg_temp" -Filter "ffmpeg.exe" -Recurse | Select-Object -First 1
+          winget install --id Gyan.FFmpeg.Essentials -e --source winget --accept-package-agreements --accept-source-agreements
+          $ffmpegExe = Get-ChildItem -Path "$env:LOCALAPPDATA\Microsoft\WinGet" -Filter "ffmpeg.exe" -Recurse | Select-Object -First 1
           Copy-Item $ffmpegExe.FullName -Destination "bin/ffmpeg.exe"
-          Remove-Item "ffmpeg.zip", "ffmpeg_temp" -Recurse -Force
 
       - name: Build Tauri App
         uses: tauri-apps/tauri-action@v0
