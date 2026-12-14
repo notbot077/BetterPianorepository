@@ -1,0 +1,17 @@
+{
+  "name": "better-piano-desktop",
+  "private": true,
+  "version": "0.1.0",
+  "scripts": {
+    "prepare:app": "node scripts/prepare-node-sidecar.js",
+    "dev": "tauri dev",
+    "build": "tauri build",
+    "tauri": "tauri"
+  },
+  "devDependencies": {
+    "@tauri-apps/cli": "^2"
+  },
+  "optionalDependencies": {
+    "ffmpeg-static": "^5.2.0"
+  }
+}

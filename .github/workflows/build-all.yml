@@ -1,0 +1,69 @@
+name: Build Windows & macOS
+
+on:
+  workflow_dispatch:
+
+jobs:
+  build:
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - platform: windows-latest
+            args: --bundles nsis
+            artifact-name: BetterPiano-Windows-EXE
+            artifact-path: src-tauri/target/release/bundle/nsis/*.exe
+          - platform: macos-latest
+            args: --bundles dmg
+            artifact-name: BetterPiano-macOS-DMG
+            artifact-path: src-tauri/target/release/bundle/dmg/*.dmg
+
+    runs-on: ${{ matrix.platform }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Setup Rust
+        uses: dtolnay/rust-toolchain@stable
+
+      - name: Install dependencies & prepare sidecar
+        run: |
+          npm install
+          npm run prepare:app
+
+      - name: Download FFmpeg (macOS)
+        if: runner.os == 'macOS'
+        run: |
+          mkdir -p bin
+          curl -L https://evermeet.cx -o ffmpeg.zip
+          unzip -o ffmpeg.zip -d bin/
+          chmod +x bin/ffmpeg
+          rm ffmpeg.zip
+
+      - name: Download FFmpeg (Windows)
+        if: runner.os == 'Windows'
+        shell: pwsh
+        run: |
+          New-Item -ItemType Directory -Force -Path bin | Out-Null
+          Invoke-WebRequest -Uri "https://gyan.dev" -OutFile "ffmpeg.zip"
+          Expand-Archive -Path "ffmpeg.zip" -DestinationPath "ffmpeg_temp" -Force
+          $ffmpegExe = Get-ChildItem -Path "ffmpeg_temp" -Filter "ffmpeg.exe" -Recurse | Select-Object -First 1
+          Copy-Item $ffmpegExe.FullName -Destination "bin/ffmpeg.exe"
+          Remove-Item "ffmpeg.zip", "ffmpeg_temp" -Recurse -Force
+
+      - name: Build Tauri App
+        uses: tauri-apps/tauri-action@v0
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        with:
+          args: ${{ matrix.args }}
+
+      - name: Upload Artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: ${{ matrix.artifact-name }}
+          path: ${{ matrix.artifact-path }}

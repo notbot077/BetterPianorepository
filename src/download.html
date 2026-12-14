@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Download BetterPiano</title>
+    <meta name="theme-color" content="#0a0b0d">
+    <script src="./theme.js"></script>
+    <style>
+        /* Incorporating your shared stylesheet and variables */
+        @import url('https://fonts.googleapis.com/css2?family=Fraunces:wght@600&family=Inter:wght@400;600&family=JetBrains+Mono&display=swap');
+
+        :root {
+            --bg:        #0a0b0d;
+            --bg-grain:  rgba(255,255,255,.012);
+
+            --panel:      #121316;
+            --panel-line: #212226;
+            --panel-hover:#161719;
+
+            --navy:      #4f7de0;
+            --navy-dim:  #33477e;
+            --navy-soft: rgba(79,125,224,.12);
+            --navy-glow: rgba(79,125,224,.30);
+
+            --text:      #eae7df;
+            --text-dim:  #8a8880;
+            --text-faint:#55534d;
+
+            --radius: 8px;
+            --radius-sm: 5px;
+
+            --font-display: 'Fraunces', Georgia, serif;
+            --font-body: 'Inter', "Segoe UI", Arial, sans-serif;
+            --font-mono: 'JetBrains Mono', ui-monospace, Menlo, monospace;
+        }
+
+        * { box-sizing: border-box; }
+
+        html { scroll-behavior: smooth; }
+
+        body {
+            margin: 0;
+            min-height: 100vh;
+            overflow-x: hidden;
+            color: var(--text);
+            font-family: var(--font-body);
+            font-size: 14px;
+            background: var(--bg);
+            background-image: radial-gradient(ellipse 900px 500px at 50% 20%, rgba(79,125,224,.08), transparent 60%);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+
+        /* Faint film-grain from your design */
+        body::before {
+            content: "";
+            position: fixed;
+            inset: 0;
+            pointer-events: none;
+            z-index: 1;
+            background: repeating-linear-gradient(
+                90deg,
+                transparent 0px, transparent 3px,
+                var(--bg-grain) 4px, transparent 5px
+            );
+            opacity: .4;
+        }
+
+        /* Card Container stylized like your UI panels */
+        .download-card {
+            position: relative;
+            z-index: 2;
+            width: 100%;
+            max-width: 420px;
+            padding: 32px;
+            border-radius: var(--radius);
+            background: var(--panel);
+            border: 1px solid var(--panel-line);
+            border-top: 3px solid var(--navy);
+            box-shadow: 0 24px 48px rgba(0,0,0,.6);
+            text-align: center;
+        }
+
+        .download-card:hover {
+            border-color: var(--panel-line);
+            border-top-color: var(--navy);
+            background: var(--panel-hover);
+        }
+
+        h1 {
+            margin: 0 0 12px 0;
+            font-family: var(--font-display);
+            font-weight: 600;
+            font-size: 26px;
+            letter-spacing: .2px;
+            color: var(--text);
+        }
+
+        h1 span {
+            color: var(--navy);
+        }
+
+        p {
+            color: var(--text-dim);
+            font-size: 13.5px;
+            line-height: 1.6;
+            margin: 0 0 28px 0;
+        }
+
+        /* Stylized Action Button matching your specifications */
+        .btn-primary {
+            display: inline-block;
+            width: 100%;
+            padding: 12px 24px;
+            background: var(--navy);
+            color: #0a0e1c;
+            border: 1px solid var(--navy);
+            border-radius: var(--radius-sm);
+            font-weight: 600;
+            font-size: 13.5px;
+            text-decoration: none;
+            cursor: pointer;
+            transition: background .15s, border-color .15s, transform .1s;
+        }
+
+        .btn-primary:hover {
+            background: #dfb96c; /* Elegant match to your alternate primary hover */
+            border-color: #dfb96c;
+        }
+
+        .btn-primary:active {
+            transform: translateY(1px);
+        }
+
+        .back-link {
+            display: inline-block;
+            margin-bottom: 14px;
+            color: var(--text-faint);
+            font-size: 12px;
+            text-decoration: none;
+        }
+        .back-link:hover { color: var(--navy); }
+
+        /* Meta Information using your Mono font config */
+        .meta-info {
+            margin-top: 20px;
+            font-family: var(--font-mono);
+            font-size: 11px;
+            letter-spacing: .03em;
+            color: var(--text-faint);
+        }
+
+        .meta-info span {
+            color: var(--navy-dim);
+        }
+    </style>
+</head>
+<body>
+
+    <div class="download-card">
+        <a href="./index.html" class="back-link">← Menu</a>
+        <h1>Better<span>Piano</span></h1>
+        <p>Download the best piano, free piano visualizer today!</p>
+        
+        <!-- Direct link to the installer file on GitHub -->
+        <a href="https://github.com/notbot077/BetterPiano/releases/download/v1.2.0/BetterPiano-Setup-1.2.0.exe" class="btn-primary" id="download-btn" download>
+            Download Desktop App
+        </a>
+        
+        <div class="meta-info">
+            version: <b id="ver" style="font-weight:inherit">1.2.0</b> | platform: <span>windows (.exe)</span>
+        </div>
+    </div>
+
+    <script>
+        // The ONLY place to edit for a new release (the href / text in the HTML above is just a fallback).
+        var VERSION = "1.2.0";
+        var RELEASES = "https://github.com/notbot077/BetterPiano/releases";
+        var btn = document.getElementById('download-btn');
+        btn.href = RELEASES + "/download/v" + VERSION + "/BetterPiano-Setup-" + VERSION + ".exe";
+        document.getElementById('ver').textContent = VERSION;
+
+        btn.addEventListener('click', function() {
+            // Give the download time to start, then send the user to the GitHub releases page
+            setTimeout(function() { window.location.href = RELEASES; }, 2500);
+        });
+    </script>
+
+</body>
+</html>

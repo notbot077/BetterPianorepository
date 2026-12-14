@@ -1,0 +1,22 @@
+const fs = require('fs');
+const path = require('path');
+
+const destDir = path.join(__dirname, '..', 'bin');
+const ext = process.platform === 'win32' ? '.exe' : '';
+const destFile = path.join(destDir, `ffmpeg${ext}`);
+
+fs.mkdirSync(destDir, { recursive: true });
+
+if (fs.existsSync(destFile)) {
+  console.log('FFmpeg już istnieje w folderze bin/');
+  process.exit(0);
+}
+
+try {
+  const ffmpegPath = require('ffmpeg-static');
+  fs.copyFileSync(ffmpegPath, destFile);
+  console.log(`Skopiowano FFmpeg do: ${destFile}`);
+} catch (err) {
+  console.error('Brak ffmpeg-static. Uruchom najpierw: npm install');
+  process.exit(1);
+}

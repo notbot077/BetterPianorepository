@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>BetterPiano — FAQ</title>
+<link rel="icon" type="image/png" href="../images/favicon-32x32.png">
+<link rel="apple-touch-icon" href="../images/icon-192.png">
+<link rel="manifest" href="../manifest.json">
+<meta name="theme-color" content="#0a0b0d">
+<link rel="stylesheet" href="../style.css" />
+<script src="../theme.js"></script>
+<style>
+  #faqPage { max-width: 860px; margin: 0 auto; padding: 24px 18px 64px; }
+  #faqPage h2.faq-section { margin: 32px 0 12px; }
+  .faq-item { border: 1px solid rgba(255,255,255,.10); border-radius: 8px; margin: 0 0 8px; background: rgba(255,255,255,.03); }
+  .faq-item[open] { border-color: var(--navy, #5b8def); }
+  .faq-item summary { cursor: pointer; list-style: none; padding: 13px 16px; font-weight: 600; display: flex; justify-content: space-between; gap: 12px; }
+  .faq-item summary::-webkit-details-marker { display: none; }
+  .faq-item summary::after { content: "+"; color: var(--navy, #5b8def); font-weight: 700; }
+  .faq-item[open] summary::after { content: "–"; }
+  .faq-item .faq-a { padding: 0 16px 14px; line-height: 1.6; opacity: .88; }
+  .faq-item .faq-a ul { margin: 8px 0 0 18px; padding: 0; }
+  .faq-item .faq-a code, .faq-chan { background: rgba(255,255,255,.08); padding: 1px 6px; border-radius: 4px; font-size: .92em; }
+  .faq-cta { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; margin-top: 34px; padding: 18px; border: 1px solid rgba(255,255,255,.10); border-radius: 10px; }
+  .faq-cta p { margin: 0; flex: 1 1 260px; }
+  .discord-btn { cursor: pointer; border: 1px solid var(--navy, #5b8def); background: transparent; color: inherit; padding: 10px 18px; border-radius: 8px; font: inherit; font-weight: 600; }
+  .discord-btn:hover { background: rgba(91,141,239,.15); }
+</style>
+</head>
+<body>
+
+<div id="faqPage">
+
+  <div class="lib-header">
+    <h1>Better<span>Piano</span> — FAQ</h1>
+    <div style="display:flex;align-items:center;gap:14px;">
+      <a class="nav-link" href="../index.html">Menu</a>
+      <a class="nav-link" href="../player.html">← Back to player</a>
+    </div>
+  </div>
+
+  <p class="lib-intro">Answers to the most common questions. Can’t find yours? Ask on our Discord.</p>
+
+  <h2 class="panel-title faq-section">🎹 Basics</h2>
+
+  <details class="faq-item"><summary>What is BetterPiano?</summary>
+    <div class="faq-a">A free piano visualizer that runs entirely in your browser. You upload a MIDI file, and the app plays it back as a “waterfall” of falling notes above a virtual keyboard. You can watch it live, play around with visual settings, or render a finished video to download.</div></details>
+
+  <details class="faq-item"><summary>Do I need to install anything to get started?</summary>
+    <div class="faq-a">No. Simply visit the website and open the Player — everything runs locally in your browser, and the MIDI file is never sent to a server.</div></details>
+
+  <details class="faq-item"><summary>How do I load my own MIDI file?</summary>
+    <div class="faq-a">In the Player, you’ll find an option to load a <code>.mid</code> / <code>.midi</code> file from your drive. Once loaded, you can play the track immediately or adjust the visual settings first before starting playback or rendering.</div></details>
+
+  <details class="faq-item"><summary>Which file formats are supported?</summary>
+    <div class="faq-a">Standard MIDI files (<code>.mid</code>). Audio or video recordings themselves are not supported as sources — BetterPiano visualizes note data, not audio.</div></details>
+
+  <h2 class="panel-title faq-section">🎨 Customization and settings panels</h2>
+
+  <details class="faq-item"><summary>What can I customize?</summary>
+    <div class="faq-a">BetterPiano has an extensive settings panel divided into sections, including:
+      <ul>
+        <li><b>Particles</b> — visual effects that appear when keys are struck</li>
+        <li><b>Saber</b> — lightsaber mode (like in “piano tiles + lightsaber” rhythm games)</li>
+        <li><b>Watermark</b> — custom signature/branding on the rendered video</li>
+        <li><b>Instrument / SoundFont</b> — swap the piano sound for your own SoundFont file</li>
+        <li><b>Physics</b> — wind, magnets, note collisions</li>
+        <li><b>Sheet Music Mode</b> — classic musical notation instead of the waterfall</li>
+      </ul></div></details>
+
+  <h2 class="panel-title faq-section">🎬 Video rendering</h2>
+
+  <details class="faq-item"><summary>Can I save the animation as a video file?</summary>
+    <div class="faq-a">Yes — BetterPiano can render the piece being played into a video file, which you can then download to your drive.</div></details>
+
+  <details class="faq-item"><summary>Can I add my own watermark to the render?</summary>
+    <div class="faq-a">Yes. In the Watermark panel you can enable and configure a custom watermark that will appear on the rendered footage.</div></details>
+
+  <h2 class="panel-title faq-section">🌐 Desktop and PWA versions</h2>
+
+  <details class="faq-item"><summary>Is there a desktop app?</summary>
+    <div class="faq-a">Yes — the <a href="../download.html">Download</a> page has a Windows desktop app installer (<code>.exe</code>). Other operating systems are not currently supported.</div></details>
+
+  <details class="faq-item"><summary>Can I install BetterPiano as an app directly from the browser?</summary>
+    <div class="faq-a">Yes, the site supports installation as a PWA (Progressive Web App) — an “Install” icon should appear in the address bar in Chrome or Edge. Once installed, the app has its own icon and opens just like a native program, without downloading the <code>.exe</code>.</div></details>
+
+  <details class="faq-item"><summary>Does it work offline?</summary>
+    <div class="faq-a">Partially. Key application files (pages, styles, scripts, sample videos) are cached by a service worker, so after visiting online once, the app should open even without an internet connection. Elements that need the network will still require a connection.</div></details>
+
+  <details class="faq-item"><summary>I refreshed the page but still see the old version — what should I do?</summary>
+    <div class="faq-a">The app uses a “cache first, then refresh in the background” strategy for most files: the new version downloads automatically during your visit but might only appear on your next visit. If something still looks outdated, try a hard refresh (<code>Ctrl+Shift+R</code> / <code>Cmd+Shift+R</code>) or clear the site data in your browser settings.</div></details>
+
+  <h2 class="panel-title faq-section">🎬 Library tab</h2>
+
+  <details class="faq-item"><summary>What is the Library?</summary>
+    <div class="faq-a">A curated list of piano performance videos, hand-picked by the BetterPiano developer. The videos are embedded from YouTube and can be played directly on the site. <a href="../library.html">Open the Library</a>.</div></details>
+
+  <details class="faq-item"><summary>Can I add my own video to the Library?</summary>
+    <div class="faq-a">Currently there is no public option for users to add videos; it is a static list updated manually by me. Share your videos in <span class="faq-chan">🎹┇better-piano-creations</span> on our Discord, I’ll check them and can add them!</div></details>
+
+  <h2 class="panel-title faq-section">🌍 Language and availability</h2>
+
+  <details class="faq-item"><summary>Is the interface available in other languages?</summary>
+    <div class="faq-a">Yes, the application supports multiple languages — you can find the language switcher in the settings/menu.</div></details>
+
+  <h2 class="panel-title faq-section">🐞 Issues and reports</h2>
+
+  <details class="faq-item"><summary>Something isn’t working / I found a bug — what should I do?</summary>
+    <div class="faq-a">Report it on our Discord in <span class="faq-chan">🛠️┇help</span> or <span class="faq-chan">🐜┇bugs</span>. The more details you provide (browser, MIDI file, exactly what is happening), the easier it is to fix.</div></details>
+
+  <details class="faq-item"><summary>I have an idea for a new feature — where should I submit it?</summary>
+    <div class="faq-a">Feel free to post it in <span class="faq-chan">🎫┇ticket</span> on our Discord — I check it regularly.</div></details>
+
+  <div class="faq-cta">
+    <p><b>Still have a question?</b><br>Join the community, ask for help or share what you made.</p>
+    <button class="discord-btn" type="button" id="faqDiscordBtn">Join to our Discord!</button>
+  </div>
+
+</div>
+
+<script>
+  // single place for the invite link (same one as in script.js)
+  var DISCORD_INVITE_URL = "https://discord.gg/mDRtvENSxQ";
+  document.getElementById("faqDiscordBtn").addEventListener("click", function () {
+    window.open(DISCORD_INVITE_URL, "_blank", "noopener");
+  });
+  // open the question that is linked as  /faq/#hash  (optional deep link)
+  if (location.hash) { var t = document.querySelector(location.hash); if (t && t.tagName === "DETAILS") t.open = true; }
+</script>
+</body>
+</html>

@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>BetterPiano — Settings</title>
+<link rel="icon" type="image/png" href="./images/favicon-32x32.png">
+<link rel="apple-touch-icon" href="./images/icon-192.png">
+<link rel="manifest" href="./manifest.json">
+<meta name="theme-color" content="#0a0b0d">
+<link rel="stylesheet" href="style.css" />
+<style>
+  #settingsPage { max-width: 760px; margin: 0 auto; padding: 24px 18px 64px; }
+  #settingsPage h2.set-section { margin: 32px 0 12px; }
+  .set-card { border: 1px solid rgba(255,255,255,.10); border-radius: 10px; background: rgba(255,255,255,.03); padding: 4px 16px; }
+  .set-item { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 12px 0; border-bottom: 1px solid rgba(255,255,255,.07); }
+  .set-item:last-child { border-bottom: 0; }
+  .set-name { flex: 1 1 auto; }
+  .set-name small { display: block; opacity: .65; font-size: .85em; margin-top: 2px; }
+  .set-ctl { display: flex; align-items: center; gap: 10px; flex: 0 0 auto; }
+  .set-ctl input[type=range] { width: 160px; max-width: 40vw; }
+  .set-val { min-width: 38px; text-align: right; opacity: .8; font-variant-numeric: tabular-nums; }
+  .set-ctl input[type=checkbox] { width: 18px; height: 18px; }
+  #menuLanguage, .set-select { background: #000; color: #fff; border: 1px solid rgba(255,255,255,.2); border-radius: 6px; padding: 8px 12px; font: inherit; min-width: 160px; }
+  .set-row { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; padding: 12px 0; }
+  .set-btn { cursor: pointer; border: 1px solid var(--navy, #5b8def); background: transparent; color: inherit; padding: 10px 18px; border-radius: 8px; font: inherit; font-weight: 600; }
+  .set-btn:hover { background: rgba(91,141,239,.15); }
+  .set-btn.danger { border-color: #d9534f; }
+  .set-btn.danger:hover { background: rgba(217,83,79,.15); }
+  #setStatus { min-height: 1.4em; margin-top: 14px; opacity: .85; }
+  .set-note { opacity: .7; font-size: .9em; margin: 10px 0 0; }
+</style>
+</head>
+<body>
+
+<div id="settingsPage">
+
+  <div class="lib-header">
+    <h1>Better<span>Piano</span> — Settings</h1>
+    <div style="display:flex;align-items:center;gap:14px;">
+      <a class="nav-link" href="./index.html">Menu</a>
+      <a class="nav-link" href="./player.html">← Back to player</a>
+    </div>
+  </div>
+
+  <p class="lib-intro">General settings for the site. Video, render and visual settings, and the ready-made presets, are in the player menu. Changes here are saved in this browser and applied the next time you open the player.</p>
+
+  <h2 class="panel-title set-section">Language</h2>
+  <div class="set-card"><div class="set-row" id="languageHost"></div></div>
+
+  <h2 class="panel-title set-section">Player menu</h2>
+  <div class="set-card">
+    <div class="set-item">
+      <div class="set-name">Start with the menu hidden<small>The settings panel in the player starts collapsed.</small></div>
+      <div class="set-ctl"><input type="checkbox" id="uiCollapsed"></div>
+    </div>
+    <div class="set-item">
+      <div class="set-name">Menu sections<small>Collapse or expand state of the panels in the player menu.</small></div>
+      <div class="set-ctl"><button class="set-btn" type="button" id="resetPanelsBtn">Reset layout</button></div>
+    </div>
+  </div>
+
+  <h2 class="panel-title set-section">Backup</h2>
+  <div class="set-card">
+    <div class="set-row">
+      <button class="set-btn" type="button" id="exportBtn">Export settings</button>
+      <button class="set-btn" type="button" id="importBtn">Import settings</button>
+      <input type="file" id="importFile" accept="application/json,.json" hidden>
+      <button class="set-btn danger" type="button" id="resetBtn">Reset all settings</button>
+    </div>
+  </div>
+  <div id="setStatus" aria-live="polite"></div>
+
+</div>
+
+<script src="i18n.js"></script>
+<script>
+(function () {
+  var KEY = "betterPiano.settings.v2";          // same key as the player (collectSettings)
+  var UI_KEY = "betterPiano.uiCollapsed.v1";    // player menu hidden on start
+  var PANELS_KEY = "bp_panel_collapsed_v1";     // collapsed/expanded panels in the player menu
+  var statusEl = document.getElementById("setStatus");
+  var statusTimer;
+
+  function say(msg) {
+    statusEl.textContent = msg;
+    clearTimeout(statusTimer);
+    statusTimer = setTimeout(function () { statusEl.textContent = ""; }, 3000);
+  }
+  function readSaved() {
+    try { var o = JSON.parse(localStorage.getItem(KEY) || "{}"); return (o && typeof o === "object" && !Array.isArray(o)) ? o : {}; }
+    catch (e) { return {}; }
+  }
+  function lsSet(k, v) {
+    try { localStorage.setItem(k, v); say("Saved ✓"); } catch (e) { say("Could not save in this browser."); }
+  }
+  function lsGet(k) { try { return localStorage.getItem(k); } catch (e) { return null; } }
+
+  var collapsedEl = document.getElementById("uiCollapsed");
+  function load() { collapsedEl.checked = lsGet(UI_KEY) === "1"; }
+
+  collapsedEl.addEventListener("change", function () { lsSet(UI_KEY, collapsedEl.checked ? "1" : "0"); });
+
+  document.getElementById("resetPanelsBtn").addEventListener("click", function () {
+    try { localStorage.removeItem(PANELS_KEY); say("Menu layout reset ✓"); } catch (e) { say("Could not reset the layout."); }
+  });
+
+  // Backup
+  document.getElementById("exportBtn").addEventListener("click", function () {
+    var blob = new Blob([JSON.stringify(readSaved(), null, 2)], { type: "application/json" });
+    var a = document.createElement("a");
+    a.href = URL.createObjectURL(blob);
+    a.download = "betterpiano-settings.json";
+    document.body.appendChild(a); a.click(); a.remove();
+    setTimeout(function () { URL.revokeObjectURL(a.href); }, 1000);
+  });
+  var fileEl = document.getElementById("importFile");
+  document.getElementById("importBtn").addEventListener("click", function () { fileEl.click(); });
+  fileEl.addEventListener("change", function () {
+    var f = fileEl.files && fileEl.files[0];
+    if (!f) return;
+    var r = new FileReader();
+    r.onload = function () {
+      try {
+        var o = JSON.parse(String(r.result));
+        if (!o || typeof o !== "object" || Array.isArray(o)) throw new Error("not an object");
+        localStorage.setItem(KEY, JSON.stringify(o));
+        say("Settings imported ✓");
+      } catch (e) { say("This file is not a valid settings file."); }
+      fileEl.value = "";
+    };
+    r.readAsText(f);
+  });
+  document.getElementById("resetBtn").addEventListener("click", function () {
+    if (!confirm("Reset all settings to defaults? This will erase your saved configuration.")) return;
+    try { localStorage.removeItem(KEY); } catch (e) {}
+    say("Settings reset.");
+  });
+
+  load();
+})();
+</script>
+</body>
+</html>

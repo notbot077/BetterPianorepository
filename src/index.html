@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Better Piano</title>
+  <link rel="icon" type="image/png" href="./images/favicon-32x32.png">
+  <link rel="apple-touch-icon" href="./images/icon-192.png">
+  <link rel="manifest" href="./manifest.json">
+  <meta name="theme-color" content="#0a0b0d">
+  <link rel="stylesheet" href="style.css" />
+  <script src="theme.js"></script>
+  <style>
+    .menu-settings {
+      max-width: 560px; margin: 36px auto 0; padding: 6px 20px;
+      border: 1px solid var(--panel-line, rgba(255,255,255,.12)); border-radius: 14px;
+      background: var(--panel, rgba(255,255,255,.03));
+    }
+    .menu-settings-title {
+      margin: 0; padding: 14px 0 6px; font-size: 12px; font-weight: 600;
+      letter-spacing: .12em; text-transform: uppercase; color: var(--text-dim, #9aa0ab);
+    }
+    .ms-row {
+      display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap;
+      padding: 14px 0; border-top: 1px solid var(--panel-line, rgba(255,255,255,.08));
+    }
+    .menu-settings-title + .ms-row { border-top: 0; }
+    .ms-label { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+    .ms-name { font-weight: 600; }
+    .ms-hint { font-size: 13px; color: var(--text-dim, #9aa0ab); }
+    #menuLanguage {
+      min-width: 170px; padding: 9px 12px; font: inherit; border-radius: 8px; cursor: pointer;
+      background: var(--bp-field-bg, #000); color: var(--bp-field-fg, #fff);
+      border: 1px solid var(--panel-line, rgba(255,255,255,.2));
+    }
+    .seg {
+      display: inline-flex; padding: 3px; gap: 2px; border-radius: 10px;
+      border: 1px solid var(--panel-line, rgba(255,255,255,.12));
+      background: var(--panel-hover, rgba(255,255,255,.04));
+    }
+    .seg button {
+      display: inline-flex; align-items: center; gap: 6px; cursor: pointer;
+      border: 0; background: transparent; color: var(--text-dim, #9aa0ab);
+      padding: 7px 14px; border-radius: 8px; font: inherit; font-weight: 600;
+    }
+    .seg button:hover { color: var(--text, #fff); }
+    .seg button[aria-pressed="true"] { background: var(--navy, #5b8def); color: #fff; }
+    .seg button:focus-visible, #menuLanguage:focus-visible { outline: 2px solid var(--navy, #5b8def); outline-offset: 2px; }
+    @media (max-width: 480px) {
+      .ms-row { flex-direction: column; align-items: stretch; }
+      #menuLanguage { width: 100%; }
+      .seg { display: flex; } .seg button { flex: 1; justify-content: center; }
+    }
+  </style>
+</head>
+<body>
+
+<div id="menuPage">
+  <div class="menu-hero">
+    <h1>Better<span>Piano</span></h1>
+    <p>Free piano visualizer. Play, render, and share.</p>
+  </div>
+
+  <div class="menu-grid">
+    <a class="menu-card" href="./player.html">
+      <span class="menu-card-icon">🎹</span>
+      <span class="menu-card-title">Player</span>
+      <span class="menu-card-desc">Open the visualizer and play or render a MIDI track.</span>
+    </a>
+
+    <a class="menu-card" href="./library.html">
+      <span class="menu-card-icon">🎬</span>
+      <span class="menu-card-title">Library</span>
+      <span class="menu-card-desc">Watch performance videos picked by the developer.</span>
+    </a>
+
+    <a class="menu-card" href="./faq/">
+      <span class="menu-card-icon">❓</span>
+      <span class="menu-card-title">FAQ</span>
+      <span class="menu-card-desc">Answers to common questions about the player, rendering and the app.</span>
+    </a>
+
+    <a class="menu-card" href="./download.html">
+      <span class="menu-card-icon">⬇</span>
+      <span class="menu-card-title">Download</span>
+      <span class="menu-card-desc">Get the desktop app for Windows.</span>
+    </a>
+  </div>
+
+  <section class="menu-settings" aria-labelledby="menuSettingsTitle">
+    <h2 class="menu-settings-title" id="menuSettingsTitle">⚙ Settings</h2>
+
+    <div class="ms-row">
+      <div class="ms-label">
+        <span class="ms-name">Language</span>
+        <span class="ms-hint">Language of the player menu.</span>
+      </div>
+      <div id="languageHost"></div>
+    </div>
+
+    <div class="ms-row">
+      <div class="ms-label">
+        <span class="ms-name">Theme</span>
+        <span class="ms-hint">Dark, light, or match your device.</span>
+      </div>
+      <div class="seg" role="group" aria-label="Theme" id="themeSeg">
+        <button type="button" data-theme-choice="dark" aria-pressed="false"><span>🌙</span><span>Dark</span></button>
+        <button type="button" data-theme-choice="light" aria-pressed="false"><span>☀️</span><span>Light</span></button>
+        <button type="button" data-theme-choice="auto" aria-pressed="false"><span>🖥️</span><span>Auto</span></button>
+      </div>
+    </div>
+  </section>
+
+  <div style="text-align:center;margin-top:28px;">
+    <button type="button" id="menuDiscordBtn" style="cursor:pointer;border:1px solid var(--navy);background:transparent;color:inherit;padding:10px 20px;border-radius:8px;font:inherit;font-weight:600;">Join to our Discord!</button>
+  </div>
+</div>
+
+<script src="i18n.js"></script>
+<script>
+  document.getElementById("menuDiscordBtn").addEventListener("click", function () {
+    window.open("https://discord.gg/mDRtvENSxQ", "_blank", "noopener");
+  });
+
+  // Theme switch (theme.js does the work and remembers the choice)
+  (function () {
+    var buttons = document.querySelectorAll("#themeSeg button");
+    function mark() {
+      var cur = window.BP_THEME ? BP_THEME.get() : "dark";
+      buttons.forEach(function (b) { b.setAttribute("aria-pressed", String(b.dataset.themeChoice === cur)); });
+    }
+    buttons.forEach(function (b) {
+      b.addEventListener("click", function () { if (window.BP_THEME) BP_THEME.set(b.dataset.themeChoice); mark(); });
+    });
+    mark();
+  })();
+</script>
+</body>
+</html>

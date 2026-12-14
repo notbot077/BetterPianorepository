@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>BetterPiano — Library</title>
+<link rel="icon" type="image/png" href="./images/favicon-32x32.png">
+<link rel="apple-touch-icon" href="./images/icon-192.png">
+<link rel="manifest" href="./manifest.json">
+<meta name="theme-color" content="#0a0b0d">
+<link rel="stylesheet" href="style.css" />
+<script src="theme.js"></script>
+</head>
+<body>
+
+<div id="libraryPage">
+
+  <div class="lib-header">
+    <h1>Better<span>Piano</span> — Library</h1>
+    <div style="display:flex;align-items:center;gap:14px;">
+      <a class="nav-link" href="./index.html">Menu</a>
+      <a class="nav-link" href="./player.html">← Back to player</a>
+    </div>
+  </div>
+
+  <p class="lib-intro">
+    A shared space of performance videos picked by BetterPiano Developer.
+  </p>
+
+  <!-- ============ Video list ============ -->
+  <div id="videoListSection">
+    <div class="panel-title" style="margin-bottom:14px;">Videos</div>
+    <div id="videoEmpty" class="lib-loading" style="display:none;">No videos yet.</div>
+    <div class="midi-grid" id="videoGrid"></div>
+  </div>
+
+</div>
+
+<script src="library.js"></script>
+</body>
+</html>
