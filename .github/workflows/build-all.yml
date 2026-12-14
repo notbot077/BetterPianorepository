@@ -35,21 +35,20 @@ jobs:
           npm install
           npm run prepare:app
 
-      - name: Download FFmpeg (macOS)
+      - name: Install FFmpeg (macOS)
         if: runner.os == 'macOS'
         run: |
+          brew install ffmpeg
           mkdir -p bin
-          curl -L https://evermeet.cx -o ffmpeg.zip
-          unzip -o ffmpeg.zip -d bin/
+          cp "$(which ffmpeg)" bin/ffmpeg
           chmod +x bin/ffmpeg
-          rm ffmpeg.zip
 
       - name: Download FFmpeg (Windows)
         if: runner.os == 'Windows'
         shell: pwsh
         run: |
           New-Item -ItemType Directory -Force -Path bin | Out-Null
-          Invoke-WebRequest -Uri "https://gyan.dev" -OutFile "ffmpeg.zip"
+          curl.exe -L "https://github.com" -o "ffmpeg.zip"
           Expand-Archive -Path "ffmpeg.zip" -DestinationPath "ffmpeg_temp" -Force
           $ffmpegExe = Get-ChildItem -Path "ffmpeg_temp" -Filter "ffmpeg.exe" -Recurse | Select-Object -First 1
           Copy-Item $ffmpegExe.FullName -Destination "bin/ffmpeg.exe"
