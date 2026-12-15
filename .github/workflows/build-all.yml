@@ -1,10 +1,10 @@
-name: Build Windows & macOS
+name: Build All Platforms (Win, Mac, Linux, Android)
 
 on:
   workflow_dispatch:
 
 jobs:
-  build:
+  build-desktop:
     strategy:
       fail-fast: false
       matrix:
@@ -17,6 +17,12 @@ jobs:
             args: --bundles dmg
             artifact-name: BetterPiano-macOS-DMG
             artifact-path: src-tauri/target/release/bundle/dmg/*.dmg
+          - platform: ubuntu-22.04
+            args: --bundles deb,appimage
+            artifact-name: BetterPiano-Linux-DEB-AppImage
+            artifact-path: |
+              src-tauri/target/release/bundle/deb/*.deb
+              src-tauri/target/release/bundle/appimage/*.AppImage
 
     runs-on: ${{ matrix.platform }}
     steps:
@@ -30,10 +36,23 @@ jobs:
       - name: Setup Rust
         uses: dtolnay/rust-toolchain@stable
 
+      - name: Install Linux dependencies
+        if: runner.os == 'Linux'
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y libwebkit2gtk-4.1-dev build-essential curl wget file libxdo-dev libssl-dev libayatana-appindicator3-dev librsvg2-dev ffmpeg
+
       - name: Install dependencies & prepare sidecar
         run: |
           npm install
           npm run prepare:app
+
+      - name: Prepare FFmpeg (Linux)
+        if: runner.os == 'Linux'
+        run: |
+          mkdir -p bin
+          cp "$(which ffmpeg)" bin/ffmpeg
+          chmod +x bin/ffmpeg
 
       - name: Install FFmpeg (macOS)
         if: runner.os == 'macOS'
@@ -64,3 +83,46 @@ jobs:
         with:
           name: ${{ matrix.artifact-name }}
           path: ${{ matrix.artifact-path }}
+
+  build-android:
+    runs-on: ubuntu-22.04
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Setup Java (JDK 17)
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 17
+
+      - name: Setup Android SDK
+        uses: android-actions/setup-android@v3
+
+      - name: Install Android NDK
+        run: sdkmanager --install "ndk;27.0.12077973"
+
+      - name: Setup Rust with Android targets
+        uses: dtolnay/rust-toolchain@stable
+        with:
+          targets: aarch64-linux-android,armv7-linux-androideabi,x86_64-linux-android
+
+      - name: Install npm dependencies
+        run: npm install
+
+      - name: Initialize & Build Android APK
+        env:
+          NDK_HOME: ${{ env.ANDROID_HOME }}/ndk/27.0.12077973
+        run: |
+          npx tauri android init
+          npx tauri android build --apk --debug
+
+      - name: Upload Android APK
+        uses: actions/upload-artifact@v4
+        with:
+          name: BetterPiano-Android-APK
+          path: src-tauri/gen/android/app/build/outputs/apk/**/*.apk
