@@ -100,26 +100,24 @@ jobs:
           distribution: temurin
           java-version: 17
 
-      - name: Setup Android SDK
-        uses: android-actions/setup-android@v3
-
-      - name: Install Android NDK
-        run: sdkmanager --install "ndk;27.0.12077973"
+      - name: Setup Android NDK
+        run: |
+          echo "ANDROID_HOME=/usr/local/lib/android/sdk" >> $GITHUB_ENV
+          NDK_DIR=$(ls -d /usr/local/lib/android/sdk/ndk/* | tail -n 1)
+          echo "NDK_HOME=$NDK_DIR" >> $GITHUB_ENV
 
       - name: Setup Rust with Android targets
         uses: dtolnay/rust-toolchain@stable
         with:
-          targets: aarch64-linux-android,armv7-linux-androideabi,x86_64-linux-android
+          targets: aarch64-linux-android,armv7-linux-androideabi,i686-linux-android,x86_64-linux-android
 
       - name: Install npm dependencies
         run: npm install
 
       - name: Initialize & Build Android APK
-        env:
-          NDK_HOME: ${{ env.ANDROID_HOME }}/ndk/27.0.12077973
         run: |
-          npx tauri android init
-          npx tauri android build --apk --debug
+          npx tauri android init --ci
+          npx tauri android build --apk --debug --target aarch64
 
       - name: Upload Android APK
         uses: actions/upload-artifact@v4
