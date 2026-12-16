@@ -116,8 +116,10 @@ jobs:
 
       - name: Initialize & Build Android APK
         run: |
+          mkdir -p bin
+          touch bin/placeholder.txt
           npx tauri android init --ci
-          npx tauri android build --apk --debug --target aarch64 --config '{"bundle":{"externalBin":[],"resources":{}}}'
+          npx tauri android build --apk --debug --target aarch64 --config '{"bundle":{"externalBin":[]}}'
 
       - name: Upload Android APK
         uses: actions/upload-artifact@v4
